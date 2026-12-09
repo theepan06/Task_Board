@@ -1,0 +1,28 @@
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Java & Maven
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node & Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+.npm
+npm-debug.log*
+
+# IDEs & Editors
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Local environment & temp
+.env
+*.log
+scratch/

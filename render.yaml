@@ -1,0 +1,27 @@
+services:
+  # --- Backend REST API Web Service ---
+  - type: web
+    name: kanban-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: singapore
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        sync: false   # Set this manually in the Render dashboard to your Neon DB connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
+
+  # --- Frontend Nginx Web Service ---
+  - type: web
+    name: kanban-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: free
+    region: singapore
